@@ -40,13 +40,14 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
   late final AnimationController glow;
   late final AnimationController entrance;
+  Timer? _navigationTimer;
 
   @override
   void initState() {
     super.initState();
     glow = AnimationController(vsync: this, duration: const Duration(seconds: 3))..repeat();
     entrance = AnimationController(vsync: this, duration: AurixBrandConfig.animationDuration)..forward();
-    Timer(AurixBrandConfig.splashDuration, () {
+    _navigationTimer = Timer(AurixBrandConfig.splashDuration, () {
       if (!mounted) return;
       Navigator.of(context).pushReplacement(PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 650),
@@ -57,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   }
 
   @override
-  void dispose() { glow.dispose(); entrance.dispose(); super.dispose(); }
+  void dispose() { _navigationTimer?.cancel(); glow.dispose(); entrance.dispose(); super.dispose(); }
 
   @override
   Widget build(BuildContext context) => Scaffold(
